@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Wedding RSVP</title>
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #f5f5f5;
+    }
+
+    .box {
+      margin-top: 60px;
+    }
+
+    input, select, button {
+      padding: 10px;
+      margin: 10px;
+      width: 250px;
+      border-radius: 8px;
+    }
+
+    button {
+      background: #d4af37;
+      color: white;
+      border: none;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>💍 Wedding RSVP</h1>
+
+  <input id="name" placeholder="Your name"><br>
+
+  <select id="attending">
+    <option value="yes">Will attend</option>
+    <option value="no">Cannot attend</option>
+  </select><br>
+
+  <input id="guests" type="number" placeholder="Number of guests"><br>
+
+  <button onclick="sendRSVP()">Submit</button>
+
+  <p id="msg"></p>
+</div>
+
+<script>
+  // 👉 DÁN CONFIG FIREBASE Ở ĐÂY
+  const firebaseConfig = {
+  apiKey: "AIzaSyBJUGTixP-bYIpYI-3pXgpxDGyCfcZTuU8",
+  authDomain: "luong-chloe-wedding.firebaseapp.com",
+  projectId: "luong-chloe-wedding",
+  storageBucket: "luong-chloe-wedding.firebasestorage.app",
+  messagingSenderId: "394442686114",
+  appId: "1:394442686114:web:f95336451bc9c0d25a21fb",
+  measurementId: "G-GD59KFCNN1"
+};
+
+  // connect firebase
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  async function sendRSVP() {
+    const name = document.getElementById("name").value;
+    const attending = document.getElementById("attending").value;
+    const guests = document.getElementById("guests").value;
+
+    await db.collection("guests").add({
+      name: name,
+      attending: attending,
+      guests: guests,
+      time: new Date()
+    });
+
+    document.getElementById("msg").innerText = "✅ Thank you!";
+  }
+</script>
+
+</body>
+</html>
